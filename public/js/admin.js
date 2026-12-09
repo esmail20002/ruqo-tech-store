@@ -352,6 +352,8 @@
   const footerLanguageSelect = $("#footer-language");
   const footerTextFieldsContainer = $("#footer-text-fields");
   const footerSectionsContainer = $("#footer-sections");
+  const aboutUsForm = $("#about-us-form");
+  const aboutUsLanguageSelect = $("#about-us-language");
   const homepageShowcaseForm = $("#homepage-showcase-form");
   const homepageShowcaseError = $("#home-showcase-error");
   const homepageShowcaseDialog = $("#homepage-showcase-dialog");
@@ -390,6 +392,8 @@
   let footerContactDraft = {};
   let footerSectionsDraft = [];
   let footerLanguage = "en";
+  let aboutDraft = {};
+  let aboutLanguage = "en";
   let editingSlug = null;
   let originalProductGalleryImages = [];
   let editingCategorySlug = null;
@@ -573,6 +577,7 @@
       allowedViews.add("footer");
       allowedViews.add("homepage-showcase");
       allowedViews.add("high-refresh");
+      allowedViews.add("about-us");
     }
     const selectedView = allowedViews.has(view) ? view : "overview";
     if (selectedView !== "invoice-settings" &&
@@ -610,6 +615,7 @@
       audience: "Newsletter audience",
       settings: "Store settings",
       footer: "Footer content",
+      "about-us": "About us",
       "homepage-showcase": "Homepage spotlight",
       "high-refresh": "high refresh",
     }[selectedView];
@@ -1174,8 +1180,105 @@
     ]));
     footerSectionsDraft = initializeFooterSections(savedFooter);
     footerContactDraft = {};
+    initializeAboutEditor(brandSettings.about || {});
     renderFooterSettings();
   }
+
+  function initializeAboutEditor(savedAbout) {
+    const defaultAbout = {
+      en: { title: "Technology, chosen with care.", intro: "WEEXEY brings considered technology and thoughtful service together, so every device feels like the right choice.", storyTitle: "Clearer choices. A store you can trust.", story: "We built WEEXEY around a simple belief: buying technology should feel clear, considered, and dependable.", mission: "Make choosing the right technology easier through a clear experience and dependable service.", vision: "Make every step of your relationship with technology feel simpler and more reassuring.", values: ["Curated, useful technology", "Clear service from checkout to delivery", "Support that stays with you"] },
+      ar: { title: "تقنية مختارة بعناية.", intro: "يجمع WEEXEY بين التقنية المدروسة والخدمة الموثوقة لتجد الجهاز الأنسب لك.", storyTitle: "اختيارات أوضح. متجر يمكنك الوثوق به.", story: "أسسنا WEEXEY على قناعة بسيطة: شراء التقنية يجب أن يكون واضحًا ومدروسًا ويمكن الاعتماد عليه.", mission: "أن نجعل اختيار التقنية المناسبة أسهل، بتجربة واضحة وخدمة يمكنك الاعتماد عليها.", vision: "أن تكون كل خطوة في رحلتك مع التقنية أكثر بساطة واطمئنانًا.", values: ["تقنيات عملية مختارة بعناية", "خدمة واضحة من الطلب حتى التوصيل", "دعم يستمر معك"] },
+      fr: { title: "La technologie, choisie avec soin.", intro: "WEEXEY réunit technologie réfléchie et service attentif pour que chaque appareil soit le bon choix.", storyTitle: "Des choix clairs. Une boutique de confiance.", story: "Nous avons créé WEEXEY avec une conviction simple : acheter de la technologie doit être clair, réfléchi et fiable.", mission: "Faciliter le choix de la bonne technologie grâce à une expérience claire et un service fiable.", vision: "Rendre chaque étape de votre relation avec la technologie plus simple et rassurante.", values: ["Technologie utile et soigneusement sélectionnée", "Un service clair de la commande à la livraison", "Une assistance toujours à vos côtés"] },
+      es: { title: "Tecnología elegida con cuidado.", intro: "WEEXEY une tecnología bien pensada y un servicio atento para ayudarte a elegir el dispositivo adecuado.", storyTitle: "Elecciones más claras. Una tienda de confianza.", story: "Creamos WEEXEY con una idea sencilla: comprar tecnología debe ser fácil, consciente y fiable.", mission: "Facilitar la elección de tecnología adecuada con una experiencia clara y un servicio fiable.", vision: "Hacer que cada paso de tu relación con la tecnología sea más sencillo y tranquilo.", values: ["Tecnología útil y cuidadosamente seleccionada", "Servicio claro desde el pedido hasta la entrega", "Asistencia que sigue contigo"] },
+      zh: { title: "用心甄选科技。", intro: "WEEXEY 将精心挑选的科技产品与贴心服务结合，助你找到合适的设备。", storyTitle: "更清晰的选择。值得信赖的商店。", story: "WEEXEY 源于一个简单信念：购买科技产品应当清晰、周到且可靠。", mission: "通过清晰的体验和可靠的服务，让选择合适科技产品更加容易。", vision: "让您与科技产品的每一步体验都更简单、更安心。", values: ["精心挑选的实用科技", "从下单到配送，服务清晰可靠", "始终陪伴你的支持服务"] },
+    };
+    aboutDraft = Object.fromEntries(languages.map((language) => [
+      language,
+      {
+        ...defaultAbout[language],
+        ...(savedAbout.translations?.[language] || {}),
+        values: [
+          ...(savedAbout.translations?.[language]?.values || defaultAbout[language].values),
+        ],
+      },
+    ]));
+    renderAboutEditor();
+  }
+
+  function renderAboutEditor() {
+    const values = aboutDraft[aboutLanguage] || aboutDraft.en;
+    $("#about-us-title").value = values.title || "";
+    $("#about-us-intro").value = values.intro || "";
+    $("#about-us-story-title").value = values.storyTitle || "";
+    $("#about-us-story").value = values.story || "";
+    $("#about-us-mission").value = values.mission || "";
+    $("#about-us-vision").value = values.vision || "";
+    $("#about-us-value-1").value = values.values?.[0] || "";
+    $("#about-us-value-2").value = values.values?.[1] || "";
+    $("#about-us-value-3").value = values.values?.[2] || "";
+  }
+
+  function captureAboutEditor() {
+    const values = aboutDraft[aboutLanguage] || (aboutDraft[aboutLanguage] = {});
+    values.title = $("#about-us-title").value.trim();
+    values.intro = $("#about-us-intro").value.trim();
+    values.storyTitle = $("#about-us-story-title").value.trim();
+    values.story = $("#about-us-story").value.trim();
+    values.mission = $("#about-us-mission").value.trim();
+    values.vision = $("#about-us-vision").value.trim();
+    values.values = [
+      $("#about-us-value-1").value.trim(),
+      $("#about-us-value-2").value.trim(),
+      $("#about-us-value-3").value.trim(),
+    ];
+  }
+
+  aboutUsLanguageSelect?.addEventListener("change", () => {
+    captureAboutEditor();
+    aboutLanguage = aboutUsLanguageSelect.value;
+    renderAboutEditor();
+  });
+
+  aboutUsForm?.addEventListener("submit", async (event) => {
+    event.preventDefault();
+    captureAboutEditor();
+    const submit = aboutUsForm.querySelector('[type="submit"]');
+    const feedback = $("#about-us-feedback");
+    submit.disabled = true;
+    submit.textContent = "Saving…";
+    feedback.hidden = true;
+    try {
+      const settings = {
+        ...brandSettings,
+        about: {
+          ...(brandSettings.about || {}),
+          translations: aboutDraft,
+        },
+      };
+      const { error } = await client.from("store_settings").upsert({
+        setting_key: "storefront",
+        setting_value: settings,
+        description: "Public storefront identity, about page content, and appearance settings",
+        is_public: true,
+        updated_by: currentUser.id,
+      }, { onConflict: "setting_key" });
+      if (error) throw error;
+      brandSettings = settings;
+      window.RUQO_STORE_SETTINGS = settings;
+      window.dispatchEvent(new CustomEvent("ruqo:store-settings-updated", { detail: settings }));
+      feedback.textContent = "About us content saved.";
+      feedback.className = "admin-feedback is-success";
+      feedback.hidden = false;
+      showToast("About us content saved.");
+    } catch (error) {
+      feedback.textContent = error.message || "Could not save About us content.";
+      feedback.className = "admin-feedback";
+      feedback.hidden = false;
+    } finally {
+      submit.disabled = false;
+      submit.textContent = "Save About us content";
+    }
+  });
 
   function initializeFooterSections(savedFooter) {
     const savedSections = Array.isArray(savedFooter.sections) ? savedFooter.sections : null;

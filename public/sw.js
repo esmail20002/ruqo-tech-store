@@ -1,4 +1,4 @@
-const CACHE_NAME = "weexey-instant-v11";
+const CACHE_NAME = "weexey-instant-v14";
 
 const CORE_ASSETS = [
   "/",

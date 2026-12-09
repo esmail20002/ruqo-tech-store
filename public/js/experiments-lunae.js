@@ -60,6 +60,22 @@
     return;
   }
 
+  const STATIC_HERO_MODE = true;
+
+  const applyStaticHeroImage = () => {
+    if (!(stage instanceof HTMLElement)) return;
+    const imageUrl = useMobilePortraitSequence
+      ? stage.dataset.staticMobile
+      : stage.dataset.staticDesktop;
+    if (imageUrl) {
+      stage.style.backgroundImage = `url("${imageUrl}")`;
+      stage.style.backgroundSize = "cover";
+      stage.style.backgroundPosition = "center";
+      stage.style.backgroundRepeat = "no-repeat";
+    }
+  };
+  applyStaticHeroImage();
+
   const firstFrameNumber = useMobilePortraitSequence ? 1 : 7;
   const lastFrameNumber = useMobilePortraitSequence ? mobilePortraitSourceFrameCount : 50;
   const totalFrames = useMobilePortraitSequence
@@ -160,9 +176,9 @@
   const shouldOpenHelloGateOnLoad =
     helloDisplayMode === "always" ||
     (helloDisplayMode === "first_visit" && isFirstEverVisit);
-  const shouldSkipIntroOnLoad =
-    !shouldOpenHelloGateOnLoad &&
-    (introMode === "skip" || (!isFirstEverVisit && introMode !== "always"));
+  const shouldSkipIntroOnLoad = STATIC_HERO_MODE ||
+    (!shouldOpenHelloGateOnLoad &&
+      (introMode === "skip" || (!isFirstEverVisit && introMode !== "always")));
 
   function markHeroSeenInSession() {
     markFirstVisitCompleted();
@@ -938,7 +954,7 @@
 
     // Seamless transition into the living hair/wind video at the end of scroll (96.5% -> 100%)
     const targetAmbientBlend =
-      !reducedMotion && ambientVideoReady && !isRewinding
+      !STATIC_HERO_MODE && !reducedMotion && ambientVideoReady && !isRewinding
         ? heroLocked
           ? 1
           : smoothstep(0.965, 0.996, normalizedProgress)
@@ -975,7 +991,7 @@
 
   if (replayBtn instanceof HTMLElement) {
     replayBtn.addEventListener("click", () => {
-      startWatchFilmRewind();
+      if (!STATIC_HERO_MODE) startWatchFilmRewind();
     });
   }
 
@@ -1138,6 +1154,16 @@
       .split("-")[0];
     const pick = (map, fallbackMap) =>
       String(map?.[lang] || map?.en || fallbackMap?.[lang] || fallbackMap?.en || "").trim();
+
+    const heroImages = cfg.hero_images && typeof cfg.hero_images === "object" ? cfg.hero_images : {};
+    const desktopImage = String(heroImages.desktop_url || "").trim();
+    const mobileImage = String(heroImages.mobile_url || "").trim();
+    const staticImage = useMobilePortraitSequence
+      ? (mobileImage || stage.dataset.staticMobile)
+      : (desktopImage || stage.dataset.staticDesktop);
+    if (stage instanceof HTMLElement && staticImage) {
+      stage.style.backgroundImage = `url("${staticImage}")`;
+    }
 
     const copySource = cfg.copy && typeof cfg.copy === "object" ? cfg.copy : DEFAULT_HERO_COPY.copy;
     if (copySource) {

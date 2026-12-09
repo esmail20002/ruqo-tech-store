@@ -120,6 +120,7 @@
           <button class="admin-nav-item" type="button" data-admin-view="reviews"><i data-lucide="message-circle-heart" aria-hidden="true"></i><span>Customer reviews</span></button>
           <button class="admin-nav-item" type="button" data-admin-view="homepage-showcase"><i data-lucide="gallery-horizontal-end" aria-hidden="true"></i><span>Homepage spotlight</span></button>
           <button class="admin-nav-item" type="button" data-admin-view="high-refresh"><i data-lucide="sparkles" aria-hidden="true"></i><span>high refresh</span></button>
+          <button class="admin-nav-item" type="button" data-admin-view="about-us"><i data-lucide="info" aria-hidden="true"></i><span>About us</span></button>
           <button class="admin-nav-item" type="button" data-admin-view="footer"><i data-lucide="panels-top-left" aria-hidden="true"></i><span>Footer content</span></button>
           </div>
           <div class="admin-nav-group" role="group" aria-labelledby="admin-settings-label">
@@ -1031,6 +1032,26 @@
                   </label>
                 </div>
 
+                <h3 class="fs-subhead">Hero Images</h3>
+                <div class="admin-form-grid">
+                  <label>
+                    Desktop hero image (upload or HTTPS URL)
+                    <input name="desktop_image_file" type="file" accept="image/jpeg,image/png,image/webp" />
+                  </label>
+                  <label>
+                    Desktop image URL
+                    <input name="desktop_image_url" type="url" maxlength="2048" placeholder="https://... or upload an image above" />
+                  </label>
+                  <label>
+                    Mobile hero image (upload or HTTPS URL)
+                    <input name="mobile_image_file" type="file" accept="image/jpeg,image/png,image/webp" />
+                  </label>
+                  <label>
+                    Mobile image URL
+                    <input name="mobile_image_url" type="url" maxlength="2048" placeholder="https://... or upload an image above" />
+                  </label>
+                </div>
+
                 <h3 class="fs-subhead">Main Hero Texts &amp; Buttons</h3>
                 <div class="admin-form-grid" data-hero-copy-fields>
                   <label>
@@ -1564,6 +1585,37 @@
                 <div class="brand-logo-preview-row"><img id="brand-logo-preview" src="/images/new/li.png" alt="Current store logo" /><button id="reset-brand-logo" class="admin-secondary-button" type="button">Use default logo</button></div>
                 <p id="brand-settings-error" class="admin-feedback" role="alert" hidden></p>
                 <div class="admin-settings-actions"><span></span><button class="admin-primary-button" type="submit">Save store settings</button></div>
+              </form>
+            </section>
+          </section>
+          <section class="admin-view" data-admin-panel="about-us" hidden>
+            <div class="admin-page-heading">
+              <div><span class="admin-eyebrow">STOREFRONT CONTENT</span><h1>About us</h1><p>Edit the content shown on the About Us page.</p></div>
+            </div>
+            <section class="admin-section">
+              <form id="about-us-form" class="admin-settings-form">
+                <label class="footer-language-field">Editing language
+                  <select id="about-us-language">
+                    <option value="en">English</option>
+                    <option value="ar">العربية</option>
+                    <option value="fr">Français</option>
+                    <option value="es">Español</option>
+                    <option value="zh">中文</option>
+                  </select>
+                </label>
+                <div class="admin-form-grid">
+                  <label>Page title<input id="about-us-title" maxlength="120" /></label>
+                  <label>Hero introduction<textarea id="about-us-intro" rows="3" maxlength="500"></textarea></label>
+                  <label>Story heading<input id="about-us-story-title" maxlength="160" /></label>
+                  <label>Our story<textarea id="about-us-story" rows="5" maxlength="1500"></textarea></label>
+                  <label>Our mission<textarea id="about-us-mission" rows="3" maxlength="500"></textarea></label>
+                  <label>Our vision<textarea id="about-us-vision" rows="3" maxlength="500"></textarea></label>
+                  <label>Value 1<input id="about-us-value-1" maxlength="180" /></label>
+                  <label>Value 2<input id="about-us-value-2" maxlength="180" /></label>
+                  <label>Value 3<input id="about-us-value-3" maxlength="180" /></label>
+                </div>
+                <p id="about-us-feedback" class="admin-feedback" role="status" hidden></p>
+                <div class="admin-settings-actions"><span></span><button class="admin-primary-button" type="submit">Save About us content</button></div>
               </form>
             </section>
           </section>
@@ -2204,7 +2256,7 @@
     <script src="/js/admin-features.js?v=1" defer></script>
     <script src="/js/admin-reviews.js?v=1" defer></script>
     <script src="/js/admin-hello-page.js?v=4" defer></script>
-    <script src="/js/admin-hero.js?v=2" defer></script>
+    <script src="/js/admin-hero.js?v=3" defer></script>
     <script src="/js/admin-big-3-cards.js?v=1" defer></script>
     <script src="/js/support-content-defaults.js?v=2" defer></script>
     <script src="/js/admin-support-content.js?v=5" defer></script>

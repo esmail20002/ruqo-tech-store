@@ -673,19 +673,63 @@ html[dir="rtl"] .topbar-marquee-track {
 
 .site-header {
   position: sticky;
-  top: 0;
-  z-index: 50;
+  top: 16px;
+  z-index: 95;
+  width: min(var(--container, 1360px), calc(100% - 40px));
+  margin: 14px auto 0;
+  border: 1px solid rgba(255, 255, 255, 0.9);
+  border-radius: 999px;
   backdrop-filter: blur(18px);
   background: rgba(245, 247, 251, 0.72);
-  border-bottom: 1px solid rgba(15, 23, 42, 0.04);
+  box-shadow:
+    0 16px 38px rgba(104, 68, 154, 0.11),
+    inset 0 1px 0 rgba(255, 255, 255, 0.96);
 }
 
 .nav-wrap {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  min-height: 86px;
+  width: 100%;
+  min-height: 68px;
+  padding-inline: clamp(18px, 2.4vw, 30px);
   gap: 18px;
+}
+
+.site-header .brand-logo {
+  width: 146px;
+  height: 42px;
+  margin-inline-start: 0;
+  object-fit: contain;
+  transform: none;
+}
+
+.site-header .main-nav {
+  gap: clamp(14px, 2vw, 28px);
+}
+
+.page-shell > [data-site-header] {
+  position: sticky;
+  top: 14px;
+  z-index: 95;
+  margin-top: 14px;
+}
+
+.page-shell > [data-site-header] > .commerce-header,
+.page-shell > [data-site-header] > .site-header {
+  position: relative;
+  top: auto;
+  width: min(var(--container, 1360px), calc(100% - 40px));
+  margin: 0 auto;
+  border: 1px solid rgba(255, 255, 255, 0.9);
+  border-radius: 999px;
+  box-shadow: 0 16px 38px rgba(104, 68, 154, 0.11);
+}
+
+.page-shell > [data-site-header] > .commerce-header .commerce-nav,
+.page-shell > [data-site-header] > .site-header .nav-wrap {
+  min-height: 68px;
+  padding-inline: clamp(18px, 2.4vw, 30px);
 }
 
 .brand {
@@ -5612,6 +5656,42 @@ html[data-theme="dark"] .product-side-drawer [aria-current="page"] {
 
   body.has-store-menu .bag-confirmation {
     bottom: calc(78px + env(safe-area-inset-bottom, 0px));
+  }
+}
+
+@media (max-width: 760px) {
+  .site-header {
+    top: 8px;
+    width: calc(100% - 20px);
+    margin: 8px auto 0;
+  }
+
+  .site-header .nav-wrap {
+    min-height: 48px;
+    padding-inline: 12px;
+    gap: 6px;
+  }
+
+  .site-header .brand-logo {
+    width: 92px;
+    height: 28px;
+  }
+
+  .page-shell > [data-site-header] {
+    top: 8px;
+    margin-top: 8px;
+  }
+
+  .page-shell > [data-site-header] > .commerce-header,
+  .page-shell > [data-site-header] > .site-header {
+    width: calc(100% - 20px);
+  }
+
+  .page-shell > [data-site-header] > .commerce-header .commerce-nav,
+  .page-shell > [data-site-header] > .site-header .nav-wrap {
+    min-height: 48px;
+    padding-inline: 12px;
+    gap: 6px;
   }
 }
 

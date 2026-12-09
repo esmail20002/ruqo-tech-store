@@ -52,7 +52,11 @@ section.lunae-sequence.is-hero-locked,
   min-height: 600px;
   overflow: hidden;
   isolation: isolate;
-  background: #efe3f8;
+  background: #efe3f8 center / cover no-repeat;
+}
+
+.lunae-canvas {
+  display: none !important;
 }
 
 .lunae-canvas,
@@ -98,19 +102,25 @@ body:is([data-page="experiments"], [data-page="home"]).is-lunae-header-hidden .w
 }
 
 .lunae-canvas {
-  display: block;
+  display: none !important;
   z-index: 0;
   filter: contrast(1.045) saturate(1.06);
 }
 
 /* Soft localized readability glow strictly behind left typography, leaving center character 100% pure */
 .lunae-backdrop-tint {
+  display: none !important;
   z-index: 1;
   pointer-events: none;
   opacity: var(--tint-opacity, 0);
   background:
     radial-gradient(circle at 12% 38%, rgba(255, 255, 255, 0.24) 0%, rgba(243, 232, 255, 0.08) 24%, transparent 42%);
   transition: opacity 0.15s linear;
+}
+
+/* Static hero: eye, intro cue, and ambient movement are disabled. */
+.wx-btn-video[data-wx-replay] {
+  display: none !important;
 }
 
 /* Intro Cue hidden */

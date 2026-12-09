@@ -15,6 +15,7 @@
   let reviewVoteAuthClient = null;
   let accountAuthUser = null;
   let accountAuthMode = "signup";
+  let accountActiveSection = "account";
   let accountAuthMessage = "";
   let accountAuthError = false;
   let accountAuthInitialized = false;
@@ -4041,7 +4042,6 @@
                   })
                   .join("")}
               </div>`;
-
         const itemsMarkup = items
           .map((rawItem) => {
             const meta = resolveOrderItemMeta(rawItem);
@@ -4739,21 +4739,282 @@
     `;
   }
 
+  function getAccountEditorialCopy() {
+    const map = {
+      en: {
+        titles: {
+          accountGuest: "One account. Every device.",
+          accountUser: "Welcome back.",
+          settings: "Tailored to your rhythm.",
+          orders: "Every order, tracked live.",
+        },
+        subtitles: {
+          accountGuest: "Create your WEEXEY ID for faster checkout, synced preferences, and protected orders.",
+          accountUser: "Your WEEXEY profile, security details, and preferences are synced automatically.",
+          settings: "Control how WEEXEY communicates with you about deliveries, releases, and private offers.",
+          orders: "Review recent purchases, check delivery progress, or open the full tracking center.",
+        },
+        settingsSubtitle: "Choose which notifications and updates you want to receive.",
+        ordersSubtitle: "Your latest WEEXEY purchases and live delivery status.",
+        viewOrder: "Track order",
+        trust: [
+          { icon: "shield-check", label: "2-Year Warranty" },
+          { icon: "rotate-ccw", label: "7-Day Returns" },
+          { icon: "lock", label: "Encrypted Sync" },
+        ],
+        supportCta: "24/7 Concierge & Support",
+      },
+      ar: {
+        titles: {
+          accountGuest: "حساب واحد. لكل أجهزتك.",
+          accountUser: "أهلاً بعودتك.",
+          settings: "تجربة مصممة على مقاسك.",
+          orders: "كل طلب، بتتبع فوري.",
+        },
+        subtitles: {
+          accountGuest: "أنشئ حسابك في WEEXEY لإتمام الطلب بسرعة، ومزامنة بياناتك، وحماية مشترياتك.",
+          accountUser: "ملفك الشخصي وتفضيلاتك وسجل طلباتك متزامنة تلقائياً عبر جميع أجهزتك.",
+          settings: "تحكّم بطريقة تواصل WEEXEY معك حول حالة الشحن والإصدارات الجديدة والعروض الخاصة.",
+          orders: "راجع مشترياتك الأخيرة وتابع حالة التوصيل أو افتح مركز الطلبات الكامل.",
+        },
+        settingsSubtitle: "اختر الإشعارات والتحديثات التي ترغب في استقبالها.",
+        ordersSubtitle: "أحدث مشترياتك في WEEXEY وحالة الشحن المباشرة.",
+        viewOrder: "تتبع الطلب",
+        trust: [
+          { icon: "shield-check", label: "ضمان سنتين" },
+          { icon: "rotate-ccw", label: "استرجاع 7 أيام" },
+          { icon: "lock", label: "مزامنة مشفرة" },
+        ],
+        supportCta: "خدمة العملاء والدعم 24/7",
+      },
+      fr: {
+        titles: {
+          accountGuest: "Un compte. Tous vos appareils.",
+          accountUser: "Bon retour.",
+          settings: "Adapté à votre rythme.",
+          orders: "Chaque commande, suivie en direct.",
+        },
+        subtitles: {
+          accountGuest: "Créez votre compte WEEXEY pour commander plus vite et synchroniser vos préférences.",
+          accountUser: "Votre profil et vos préférences sont synchronisés automatiquement.",
+          settings: "Choisissez comment WEEXEY vous informe des livraisons et nouveautés.",
+          orders: "Consultez vos achats récents ou ouvrez le centre de suivi complet.",
+        },
+        settingsSubtitle: "Choisissez les notifications que vous souhaitez recevoir.",
+        ordersSubtitle: "Vos derniers achats WEEXEY et leur statut de livraison.",
+        viewOrder: "Suivre",
+        trust: [
+          { icon: "shield-check", label: "Garantie 2 ans" },
+          { icon: "rotate-ccw", label: "Retours 7 jours" },
+          { icon: "lock", label: "Sync chiffrée" },
+        ],
+        supportCta: "Support & Conciergerie 24/7",
+      },
+      es: {
+        titles: {
+          accountGuest: "Una cuenta. Todos tus dispositivos.",
+          accountUser: "Bienvenido de nuevo.",
+          settings: "A tu medida.",
+          orders: "Cada pedido, en vivo.",
+        },
+        subtitles: {
+          accountGuest: "Crea tu cuenta WEEXEY para comprar más rápido y sincronizar tus preferencias.",
+          accountUser: "Tu perfil y preferencias se sincronizan automáticamente.",
+          settings: "Controla las notificaciones sobre envíos, lanzamientos y ofertas.",
+          orders: "Revisa tus compras recientes o abre el centro completo de pedidos.",
+        },
+        settingsSubtitle: "Elige qué notificaciones y avisos deseas recibir.",
+        ordersSubtitle: "Tus compras recientes en WEEXEY y su estado de entrega.",
+        viewOrder: "Rastrear",
+        trust: [
+          { icon: "shield-check", label: "Garantía 2 años" },
+          { icon: "rotate-ccw", label: "Devolución 7 días" },
+          { icon: "lock", label: "Sync cifrada" },
+        ],
+        supportCta: "Soporte y Garantía 24/7",
+      },
+      zh: {
+        titles: {
+          accountGuest: "一个账户，畅联全设备。",
+          accountUser: "欢迎回来。",
+          settings: "按您的节奏定制。",
+          orders: "每一笔订单，实时追踪。",
+        },
+        subtitles: {
+          accountGuest: "创建 WEEXEY 账户，享受极速结账、跨设备同步与购物保障。",
+          accountUser: "您的个人资料与偏好设置已自动跨设备同步。",
+          settings: "自定义您希望接收的物流通知与专属优惠提醒。",
+          orders: "查看近期订单和配送进度，或前往完整订单中心。",
+        },
+        settingsSubtitle: "选择您希望接收的通知和提醒。",
+        ordersSubtitle: "您在 WEEXEY 的近期购买记录与配送状态。",
+        viewOrder: "追踪订单",
+        trust: [
+          { icon: "shield-check", label: "2年官方质保" },
+          { icon: "rotate-ccw", label: "7天无忧退换" },
+          { icon: "lock", label: "加密云同步" },
+        ],
+        supportCta: "24/7 专属客服与质保",
+      },
+    };
+    return map[language] || map.en;
+  }
+
   function renderAccount() {
     initAccountAuth();
+    if (!accountAuthInitialized || !["account", "settings", "orders"].includes(accountActiveSection)) {
+      const hash = String(window.location.hash || "").replace("#", "");
+      if (hash === "settings" || hash === "orders") accountActiveSection = hash;
+      else accountActiveSection = "account";
+    }
     const profile = store.getProfile();
     const settings = store.getSettings();
     const orders = store.getOrders();
     const oc = getOrdersCopy();
+    const ec = getAccountEditorialCopy();
+
+    const activeHeadline =
+      accountActiveSection === "settings"
+        ? ec.titles.settings
+        : accountActiveSection === "orders"
+          ? ec.titles.orders
+          : accountAuthUser
+            ? ec.titles.accountUser
+            : ec.titles.accountGuest;
+
+    const activeSubtitle =
+      accountActiveSection === "settings"
+        ? ec.subtitles.settings
+        : accountActiveSection === "orders"
+          ? ec.subtitles.orders
+          : accountAuthUser
+            ? ec.subtitles.accountUser
+            : ec.subtitles.accountGuest;
+
+    const trustMarkup = ec.trust
+      .map(
+        (item) => `
+          <span class="account-editorial-trust-item">
+            ${icon(item.icon)}
+            <span>${escapeHtml(item.label)}</span>
+          </span>
+        `,
+      )
+      .join("");
+
     const orderMarkup = orders.length
-      ? orders
+      ? `<div class="account-editorial-orders-list">${orders
           .map((order) => {
             const statusInfo = getStatusBadgeInfo(order.status, oc);
-            return `<div class="order-row"><span><strong>#${escapeHtml(order.id)}</strong><small>${escapeHtml(formatOrderDateDisplay(order))} · ${(order.items || []).length} ${t.items}</small></span><span><strong>${money(order.total)}</strong><small class="order-status ${statusInfo.className}">${escapeHtml(statusInfo.label)}</small></span></div>`;
+            return `
+              <a class="account-editorial-order-card" href="/orders.html">
+                <div class="account-editorial-order-main">
+                  <div class="account-editorial-order-top">
+                    <strong class="account-editorial-order-id">#${escapeHtml(order.id)}</strong>
+                    <span class="order-status-pill ${statusInfo.className}">
+                      <span class="status-pill-dot" aria-hidden="true"></span>
+                      <span>${escapeHtml(statusInfo.label)}</span>
+                    </span>
+                  </div>
+                  <div class="account-editorial-order-meta">
+                    <span>${escapeHtml(formatOrderDateDisplay(order))}</span>
+                    <span aria-hidden="true">·</span>
+                    <span>${(order.items || []).length} ${t.items}</span>
+                  </div>
+                </div>
+                <div class="account-editorial-order-right">
+                  <strong class="account-editorial-order-price">${money(order.total)}</strong>
+                  <span class="account-editorial-order-cta">${escapeHtml(ec.viewOrder)} ${icon("arrow-up-right")}</span>
+                </div>
+              </a>
+            `;
           })
-          .join("")
+          .join("")}</div>`
       : `<div class="commerce-empty">${icon("package-open")}<h2>${t.noOrders}</h2><p>${t.noOrdersNote}</p></div>`;
-    root.innerHTML = `<div class="commerce-heading"><div><span class="commerce-eyebrow">${t.eyebrow}</span><h1>${t.account}</h1></div></div><div class="account-layout"><nav class="account-tabs"><a href="#account-auth" aria-current="page">${t.account}</a><a href="#settings">${t.settings}</a><a href="/orders.html">${oc.title}</a></nav><div class="account-content">${renderAccountAuthSection(profile)}<section class="commerce-panel" id="settings"><h2>${t.settings}</h2><form data-settings-form><label class="settings-row"><span>${t.updates}<small>${t.updatesNote}</small></span><input type="checkbox" name="orderUpdates" ${settings.orderUpdates ? "checked" : ""} /></label><label class="settings-row"><span>${t.offers}<small>${t.offersNote}</small></span><input type="checkbox" name="offers" ${settings.offers ? "checked" : ""} /></label><div class="form-feedback" data-settings-feedback aria-live="polite"></div><button class="commerce-button-secondary" type="submit">${t.saveSettings}</button></form></section><section class="commerce-panel" id="orders"><div class="account-orders-panel-head"><h2>${t.orders}</h2><a class="commerce-button" href="/orders.html">${icon("package")}<span>${escapeHtml(oc.openOrdersPage)}</span></a></div>${orderMarkup}</section></div></div>`;
+
+    const workspaceContent =
+      accountActiveSection === "settings"
+        ? `
+          <section class="commerce-panel account-workspace-panel" id="settings">
+            <div class="account-workspace-head">
+              <span class="commerce-eyebrow">${escapeHtml(t.settings)}</span>
+              <h2>${escapeHtml(t.settings)}</h2>
+              <p>${escapeHtml(ec.settingsSubtitle)}</p>
+            </div>
+            <form class="account-editorial-settings-form" data-settings-form>
+              <label class="settings-row">
+                <span>${t.updates}<small>${t.updatesNote}</small></span>
+                <input type="checkbox" class="account-luxury-switch" name="orderUpdates" ${settings.orderUpdates ? "checked" : ""} />
+              </label>
+              <label class="settings-row">
+                <span>${t.offers}<small>${t.offersNote}</small></span>
+                <input type="checkbox" class="account-luxury-switch" name="offers" ${settings.offers ? "checked" : ""} />
+              </label>
+              <div class="form-feedback" data-settings-feedback aria-live="polite"></div>
+              <button class="commerce-button account-luxury-submit" type="submit">${t.saveSettings}</button>
+            </form>
+          </section>
+        `
+        : accountActiveSection === "orders"
+          ? `
+            <section class="commerce-panel account-workspace-panel" id="orders">
+              <div class="account-workspace-head is-split">
+                <div>
+                  <span class="commerce-eyebrow">${escapeHtml(oc.title)}</span>
+                  <h2>${escapeHtml(t.orders)}</h2>
+                  <p>${escapeHtml(ec.ordersSubtitle)}</p>
+                </div>
+                <a class="commerce-button account-orders-full-btn" href="/orders.html">${icon("package")}<span>${escapeHtml(oc.openOrdersPage)}</span></a>
+              </div>
+              ${orderMarkup}
+            </section>
+          `
+          : renderAccountAuthSection(profile);
+
+    root.innerHTML = `
+      <div class="account-editorial-shell">
+        <aside class="account-editorial-brand">
+          <div class="account-editorial-brand-top">
+            <span class="account-editorial-eyebrow">${t.eyebrow}</span>
+            <h1>${escapeHtml(activeHeadline)}</h1>
+            <p class="account-editorial-lead">${escapeHtml(activeSubtitle)}</p>
+          </div>
+
+          <nav class="account-editorial-nav" role="tablist" aria-label="${escapeHtml(t.account)}">
+            <button type="button" class="account-editorial-tab${accountActiveSection === "account" ? " is-active" : ""}" data-account-section-tab="account" role="tab" aria-selected="${accountActiveSection === "account"}">
+              <span class="account-editorial-tab-left">${icon("user")}<span>${t.account}</span></span>
+              <span class="account-editorial-tab-dot" aria-hidden="true"></span>
+            </button>
+            <button type="button" class="account-editorial-tab${accountActiveSection === "settings" ? " is-active" : ""}" data-account-section-tab="settings" role="tab" aria-selected="${accountActiveSection === "settings"}">
+              <span class="account-editorial-tab-left">${icon("sliders-horizontal")}<span>${t.settings}</span></span>
+              <span class="account-editorial-tab-dot" aria-hidden="true"></span>
+            </button>
+            <button type="button" class="account-editorial-tab${accountActiveSection === "orders" ? " is-active" : ""}" data-account-section-tab="orders" role="tab" aria-selected="${accountActiveSection === "orders"}">
+              <span class="account-editorial-tab-left">${icon("package")}<span>${t.orders}</span></span>
+              <span class="account-editorial-tab-count">${orders.length}</span>
+            </button>
+            <a class="account-editorial-tab is-external" href="/orders.html">
+              <span class="account-editorial-tab-left">${icon("external-link")}<span>${oc.title}</span></span>
+              ${icon("arrow-up-right")}
+            </a>
+          </nav>
+
+          <div class="account-editorial-brand-foot">
+            <div class="account-editorial-trust">${trustMarkup}</div>
+            <a class="account-editorial-support" href="/support.html">
+              <span>${escapeHtml(ec.supportCta)}</span>
+              ${icon("arrow-up-right")}
+            </a>
+          </div>
+        </aside>
+
+        <section class="account-editorial-workspace" aria-live="polite">
+          <div class="account-editorial-workspace-inner">
+            ${workspaceContent}
+          </div>
+        </section>
+      </div>
+    `;
     window.lucide?.createIcons({ attrs: { "aria-hidden": "true" } });
   }
 
@@ -5310,6 +5571,18 @@
   function renderAbout() {
     const isArabic = language === "ar";
     const storeName = window.RUQO_STORE_SETTINGS?.store_name || "WEEXEY";
+    const aboutSettings = window.RUQO_STORE_SETTINGS?.about?.translations?.[language]
+      || window.RUQO_STORE_SETTINGS?.about?.translations?.en;
+    if (aboutSettings) {
+      t = {
+        ...t,
+        aboutTitle: aboutSettings.title || t.aboutTitle,
+        aboutIntro: aboutSettings.intro || t.aboutIntro,
+        aboutStoryTitle: aboutSettings.storyTitle || t.aboutStoryTitle,
+        aboutStory: aboutSettings.story || t.aboutStory,
+        aboutValues: Array.isArray(aboutSettings.values) ? aboutSettings.values : t.aboutValues,
+      };
+    }
     const brandedText = (text) => escapeHtml(text.replaceAll("WEEXEY", storeName));
     const brandInitial = escapeHtml(Array.from(storeName)[0] || "W");
     document.querySelector('meta[name="description"]').content =
@@ -5447,6 +5720,13 @@
         <span class="about-premium-contact-mark" aria-hidden="true">${brandInitial}</span>
       </section>
     </div>`;
+
+    if (aboutSettings) {
+      const mission = root.querySelector(".about-premium-purpose article:first-child p");
+      const vision = root.querySelector(".about-premium-purpose article:last-child p");
+      if (mission) mission.textContent = aboutSettings.mission || mission.textContent;
+      if (vision) vision.textContent = aboutSettings.vision || vision.textContent;
+    }
 
     const revealItems = root.querySelectorAll(".about-reveal");
     const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -6314,6 +6594,19 @@
   });
 
   root.addEventListener("click", async (event) => {
+    const sectionTab = event.target.closest("[data-account-section-tab]");
+    if (sectionTab) {
+      const nextSection = sectionTab.dataset.accountSectionTab || "account";
+      if (nextSection !== accountActiveSection) {
+        accountActiveSection = nextSection;
+        try {
+          window.history.replaceState(null, "", nextSection === "account" ? "/account.html" : `/account.html#${nextSection}`);
+        } catch {}
+        renderAccount();
+      }
+      return;
+    }
+
     const modeBtn = event.target.closest("[data-account-auth-mode]");
     if (modeBtn) {
       accountAuthMode = modeBtn.dataset.accountAuthMode || "signup";

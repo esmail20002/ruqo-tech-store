@@ -8,6 +8,10 @@
   const DEFAULT_DATA = () => ({
     intro_mode: "once_per_session",
     show_stats: true,
+    hero_images: {
+      desktop_url: "/images/lunae-sequence/ezgif-frame-50_000242.webp",
+      mobile_url: "/images/lunae-sequence/mobile-portrait/mframe_120.webp",
+    },
     copy: {
       pill_badge: {
         en: "AI-Powered Flagship",
@@ -196,6 +200,10 @@
         ? src.intro_mode
         : base.intro_mode,
       show_stats: src.show_stats !== false,
+      hero_images: {
+        desktop_url: String(src.hero_images?.desktop_url || base.hero_images.desktop_url).trim() || base.hero_images.desktop_url,
+        mobile_url: String(src.hero_images?.mobile_url || base.hero_images.mobile_url).trim() || base.hero_images.mobile_url,
+      },
       copy: {
         pill_badge: asMap(copy.pill_badge, base.copy.pill_badge),
         eyebrow_sub: asMap(copy.eyebrow_sub, base.copy.eyebrow_sub),
@@ -424,6 +432,8 @@
       form.elements.language.value = language;
       form.elements.intro_mode.value = data.intro_mode;
       form.elements.show_stats.checked = data.show_stats !== false;
+      form.elements.desktop_image_url.value = data.hero_images.desktop_url || "";
+      form.elements.mobile_image_url.value = data.hero_images.mobile_url || "";
 
       form.elements.pill_badge.value = data.copy.pill_badge[language] || "";
       form.elements.eyebrow_sub.value = data.copy.eyebrow_sub[language] || "";
@@ -516,6 +526,8 @@
     const syncFromInputs = () => {
       data.intro_mode = form.elements.intro_mode.value;
       data.show_stats = form.elements.show_stats.checked;
+      data.hero_images.desktop_url = form.elements.desktop_image_url.value.trim();
+      data.hero_images.mobile_url = form.elements.mobile_image_url.value.trim();
 
       data.copy.pill_badge[language] = form.elements.pill_badge.value;
       data.copy.eyebrow_sub[language] = form.elements.eyebrow_sub.value;
@@ -601,7 +613,29 @@
       setMessage("Saving & publishing HERO configuration…");
       render();
       try {
+        syncFromInputs();
         const payload = normalize(data);
+
+        const uploadHeroImage = async (file, kind) => {
+          if (!client || !(file instanceof File)) return null;
+          const ext = (file.name.split(".").pop() || "webp").toLowerCase().replace(/[^a-z0-9]/g, "") || "webp";
+          const path = `hero/${kind}-${Date.now()}-${crypto.randomUUID?.() || Math.random().toString(36).slice(2)}.${ext}`;
+          const { error } = await client.storage.from("banner-images").upload(path, file, {
+            cacheControl: "3600",
+            upsert: false,
+            contentType: file.type,
+          });
+          if (error) throw error;
+          return client.storage.from("banner-images").getPublicUrl(path).data.publicUrl || null;
+        };
+
+        const desktopFile = form.elements.desktop_image_file?.files?.[0];
+        const mobileFile = form.elements.mobile_image_file?.files?.[0];
+        const desktopUploadUrl = await uploadHeroImage(desktopFile, "desktop");
+        const mobileUploadUrl = await uploadHeroImage(mobileFile, "mobile");
+        if (desktopUploadUrl) payload.hero_images.desktop_url = desktopUploadUrl;
+        if (mobileUploadUrl) payload.hero_images.mobile_url = mobileUploadUrl;
+
         publishLocal(payload);
         if (client) {
           const { error } = await client
